@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Uren App</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <img src="planb-logo.svg" alt="PlanB">
+    <h1>Uren</h1>
+  </header>
+
+  <section id="form-section">
+    <h2>Nieuw tijdsslot</h2>
+    <form id="entry-form">
+      <label>Datum *
+        <input type="date" id="date" required>
+      </label>
+      <div class="row">
+        <label>Begintijd
+          <input type="time" id="startTime" required>
+        </label>
+        <label>Eindtijd
+          <input type="time" id="endTime" required>
+        </label>
+      </div>
+      <label>Tijdsduur
+        <input type="text" id="duration" readonly placeholder="0:00">
+      </label>
+      <label>Klant
+        <select id="client">
+          <option value="">- Selecteer klant -</option>
+        </select>
+      </label>
+      <button type="button" id="add-client-btn">+ Nieuwe klant</button>
+      <label>Uitgevoerde werkzaamheden / Opmerkingen
+        <textarea id="notes" rows="3"></textarea>
+      </label>
+      <button type="submit">Opslaan</button>
+    </form>
+  </section>
+
+  <section id="overview-section">
+    <h2>Overzicht</h2>
+    <div class="filters">
+      <select id="filter-client">
+        <option value="">Alle klanten</option>
+      </select>
+      <input type="month" id="filter-month">
+      <button id="export-btn">Export Excel</button>
+    </div>
+    <div id="entries-list"></div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

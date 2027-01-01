@@ -1,0 +1,9 @@
+{
+  "name": "Uren App",
+  "short_name": "Uren",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#492672",
+  "background_color": "#ffffff",
+  "icons": []
+}
